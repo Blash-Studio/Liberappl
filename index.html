@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Liberappl — Présentation et application</title>
+  <meta name="description" content="Découvrez Liberappl et ses applications. #opensource #liberappl">
+  <meta property="og:title" content="Liberappl — Présentation et application">
+  <meta property="og:description" content="Découvrez Liberappl et retrouvez le lien de l’application.">
+  <meta property="og:type" content="website">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#fff;color:#161616;font-family:Arial,sans-serif;line-height:1.55}
+    .wrap{width:min(960px,calc(100% - 40px));margin:0 auto}
+    header{border-bottom:1px solid #ccc}
+    nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px 0}
+    a{color:inherit}a:focus-visible{outline:2px solid #111;outline-offset:4px}
+    .brand{display:inline-flex;align-items:center;gap:7px;font-size:23px;font-weight:bold;text-decoration:none}
+    .brand img{width:42px;height:42px;object-fit:contain}
+    .tabs{display:flex;gap:18px;flex-wrap:wrap}
+    .tab{font-size:15px;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}
+    .tab[aria-current="page"],.tab:hover{border-bottom-color:#161616}
+    main{flex:1;padding:64px 0}
+    h1{font-size:clamp(38px,7vw,68px);line-height:1.1;letter-spacing:-.04em;margin:0 0 20px}
+    h2{font-size:23px;margin:0 0 10px}
+    p{margin:0 0 16px;max-width:580px}
+    .intro{padding-bottom:32px;border-bottom:1px solid #ccc}
+    .links{padding-top:26px}
+    .links a{display:block;width:fit-content;margin:10px 0;text-underline-offset:3px}
+    .tags{display:flex;gap:12px;margin-top:24px;font-size:14px;color:#444}
+    .notice{border-left:3px solid #222;padding:4px 0 4px 15px;margin-top:24px}
+    footer{border-top:1px solid #ccc;padding:17px 0;font-size:13px;color:#444}
+    footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .language{display:flex;align-items:center;gap:7px}
+    .language select{font:inherit;color:#161616;background:#fff;border:1px solid #aaa;border-radius:4px;padding:4px 6px}
+    [hidden]{display:none!important}
+    @media(max-width:600px){main{padding:38px 0}.tabs{gap:12px}.tab{font-size:14px}}
+  </style>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Navigation principale">
+    <a class="brand" href="#presentation"><img src="logo.png" alt="">Libérappl</a>
+    <div class="tabs"><a class="tab" href="#presentation" aria-current="page" data-i18n="presentation">Présentation</a><a class="tab" href="#telecharger" data-i18n="download">Télécharger des applications</a><a class="tab" href="#site">Site</a></div>
+  </nav></header>
+  <main class="wrap">
+    <div id="presentation">
+      <section class="intro">
+        <h1>Liberappl</h1>
+        <p data-i18n="intro">Libérappl est un studio open source indépendant français, créé en 2026.</p>
+        <div class="tags"><span>#opensource</span><span>#liberappl</span></div>
+      </section>
+      <section class="links">
+        <h2 data-i18n="links">À retrouver sur le site</h2>
+        <a href="#telecharger" data-i18n="download">Télécharger des applications</a>
+        <a href="#site">Site</a>
+      </section>
+    </div>
+    <section id="telecharger" hidden>
+      <h1 data-i18n="download">Télécharger des applications</h1>
+      <p class="notice" data-i18n="unavailable">Pas disponible pour l’instant.</p>
+    </section>
+    <section id="site" hidden>
+      <h1>Site</h1>
+      <p data-i18n="siteText">Vous êtes sur le site de Liberappl.</p>
+      <a href="#presentation" data-i18n="back">Retour à la présentation</a>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© Liberappl</span>
+    <a href="mailto:liberappl.service@gmail.com">liberappl.service@gmail.com</a>
+    <div class="language"><label for="language" data-i18n="language">Langue</label><span aria-hidden="true">:</span>
+      <select id="language"><option value="fr">Français</option><option value="en">English</option></select>
+    </div>
+  </div></footer>
+  <script>
+    const translations = {
+      fr: {
+        presentation: 'Présentation', download: 'Télécharger des applications',
+        intro: 'Libérappl est un studio open source indépendant français, créé en 2026.',
+        links: 'À retrouver sur le site', unavailable: 'Pas disponible pour l’instant.',
+        siteText: 'Vous êtes sur le site de Liberappl.', back: 'Retour à la présentation',
+        language: 'Langue', nav: 'Navigation principale', homeTitle: 'Liberappl — Présentation et application'
+      },
+      en: {
+        presentation: 'About', download: 'Download applications',
+        intro: 'Libérappl is an independent French open-source studio founded in 2026.',
+        links: 'Explore the site', unavailable: 'Not available yet.',
+        siteText: 'You are on the Liberappl website.', back: 'Back to the introduction',
+        language: 'Language', nav: 'Main navigation', homeTitle: 'Liberappl — About and applications'
+      }
+    };
+    const languageSelect = document.getElementById('language');
+    let language = 'fr';
+    try { if (localStorage.getItem('liberappl-language') === 'en') language = 'en'; } catch (_) {}
+    function applyLanguage() {
+      const words = translations[language];
+      document.documentElement.lang = language;
+      languageSelect.value = language;
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        element.textContent = words[element.dataset.i18n];
+      });
+      document.querySelector('nav').setAttribute('aria-label', words.nav);
+      showPage();
+    }
+    function showPage() {
+      const download = location.hash === '#telecharger';
+      const site = location.hash === '#site';
+      document.getElementById('site').hidden = !site;
+      document.getElementById('presentation').hidden = download || site;
+      document.getElementById('telecharger').hidden = !download;
+      document.querySelectorAll('.tab').forEach(tab => {
+        if (tab.hash === (site ? '#site' : download ? '#telecharger' : '#presentation')) tab.setAttribute('aria-current','page');
+        else tab.removeAttribute('aria-current');
+      });
+      document.title = site ? (language === 'fr' ? 'Site' : 'Website') + ' — Liberappl'
+        : download ? translations[language].download + ' — Liberappl' : translations[language].homeTitle;
+    }
+    languageSelect.addEventListener('change', () => {
+      language = languageSelect.value === 'en' ? 'en' : 'fr';
+      try { localStorage.setItem('liberappl-language', language); } catch (_) {}
+      applyLanguage();
+    });
+    window.addEventListener('hashchange', showPage); applyLanguage();
+  </script>
+</body>
+</html>
